@@ -1,0 +1,42 @@
+[monitor]
+# ========================== 开发指南对应：训练中评估 ==========================
+# monitor_side：开悟监控 / workflow 贴墙指标 / 局末 reward 上报所采用的 agent 下标（0 或 1）。
+# - 0 → 对应观测 "0"、数据协议 camp=1（蓝方）
+# - 1 → 对应观测 "1"、数据协议 camp=2（红方）
+# 与「环境是否换边、阵容轮换」无关；只决定仪表盘看哪一侧 agent 的视角。
+#
+# auto_switch_monitor_side=false：监控始终固定在下述 monitor_side，不随局数轮换。
+# （自博弈时两侧仍都会采样训练；只是监控曲线只看训练主视角这一侧。）
+
+monitor_side = 0
+
+# 关闭自动换监控边，避免 reward / hero_z / wall_proximity 在 0、1 之间交替跳动。
+auto_switch_monitor_side = false
+
+[episode]
+# opponent_agent 决定非 monitor_side 一侧如何行动：
+# - selfplay: 对手加载滞后 1~3 个历史 ckpt（见 GameConfig.OPPONENT_LAG_*）；主视角 latest。
+# - common_ai: 环境规则 AI，对手侧不预测、不采样。
+# - 自定义模型 id: 通过 kaiwu.json/model_pool 指定，用于对战历史模型或外部模型。
+
+# 对手智能体类型，取值：
+# - selfplay: 自博弈，对手使用训练中的模型。
+# - common_ai: 与规则 AI 对战。
+# - 自定义模型 id: 与指定模型对战，模型 id 需先在 kaiwu.json 中配置。
+opponent_agent = "selfplay"
+
+# 评估间隔，单位为局；默认每 10 局评估一次。
+# 评估局不进入训练样本，主要用于观察当前模型能力是否提升。
+eval_interval = 10
+
+# 评估对手类型，含义同 opponent_agent。
+eval_opponent_type = "selfplay"
+
+# 蓝/红方阵容：仅作默认占位。训练时 train_workflow 每局用 lineup_iterator 覆盖为
+# [112,112]、[112,133]、[133,112]、[133,133] 之一（见 workflow 日志 lineup=...）。
+# 请勿只改此处 hero_id 以为能轮换英雄；须部署含 lineup_iterator 的 workflow。
+[[lineups.blue_camp]]
+hero_id = 112
+
+[[lineups.red_camp]]
+hero_id = 133

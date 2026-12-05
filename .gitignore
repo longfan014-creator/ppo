@@ -1,0 +1,21 @@
+# Large replay videos and reference PDFs
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pdf
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Logs & temporary files
+*.log
+bug.txt
+*.tmp
+.DS_Store
+Thumbs.db
